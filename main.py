@@ -5,8 +5,7 @@ import os
 from dotenv import load_dotenv
 
 
-load_dotenv(dotenv_path="C:\PROJECTS\предсказания\env")
-
+load_dotenv()
 TOKEN = os.getenv("TOKEN")
 
 logging.basicConfig(
@@ -69,13 +68,18 @@ def zodiac_prediction(update, context):
             )
 
 
-start_handler = CommandHandler("start", start)
-help_handler = CommandHandler("help", help)
-zodiac_handler = MessageHandler(Filters.text & (~Filters.command), zodiac_prediction)
+def main():
+    start_handler = CommandHandler("start", start)
+    help_handler = CommandHandler("help", help)
+    zodiac_handler = MessageHandler(Filters.text & (~Filters.command), zodiac_prediction)
 
-dispatcher.add_handler(start_handler)
-dispatcher.add_handler(help_handler)
-dispatcher.add_handler(zodiac_handler)
+    dispatcher.add_handler(start_handler)
+    dispatcher.add_handler(help_handler)
+    dispatcher.add_handler(zodiac_handler)
 
-updater.start_polling()
-updater.idle()
+    updater.start_polling()
+    updater.idle()
+
+
+if __name__ == "__main__":
+    main()
